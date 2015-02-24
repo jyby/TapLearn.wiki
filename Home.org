@@ -5,21 +5,84 @@
 
   Once finished, <<<TapLearn>>> should be a generic example of pedagogical application with a touch interface, to be used to study the effect of various features on both persistence and learning. In its most basic version, the application downloads a sequence of predicates from a server, present them to the learner in a random order, each to be validated or refuted by the learner, gives feedback to the user and submits the user's answers to a central server for later studies. The features envisioned include the addition of animations, colors, sounds, spaced memorization techniques. The studies envisioned include the effect of those features on <<<persistence>>> (how frequently and how long the learner uses the application) and <<<learning>>> (how fast the learner progresses in his/her learning).
 
-* Technical details
+* Technical Choices
 
   We chose to use 
-  - the programming language =Python=
-  - the module =PyGame=
-  - the platform =Android=
-    
-  Our reasons are that
-  - The programming language =Python= is simple and readable enough that scientists with a weak programming background might be able to edit the code of the application to activate or desactivate any feature they are interested in.
-  - The module =PyGame= is powerful enough to allow students following a Computer Science background (or at least in Engineering) to develop attractive *games*, such that their effect on the persistence of learners can be measured and compared.
-  - Smart devices seem the platform of choice for small pedagogical applications that people use on their spare time, such as while waiting for the bus or an appointment, and 
-the platform =Android= is the most widely available.
+  - the programming language <<<Python>>> :: The programming language Python is simple and readable enough that scientists with a weak programming background might be able to edit the code of the application to activate or desactivate any feature they are interested in.
+  - the module PyGame :: The module PyGame is powerful enough to allow students following a Computer Science background (or at least in Engineering) to develop attractive *games*, such that their effect on the persistence of learners can be measured and compared.  One drawback of using PyGame is that it is not ported to Python 3 at the time [2015-02-24 Tue]. Hopefully, it won't be too difficult to port TapLearn to Python 3 once PyGame is itself ported to Python 3.
+  - the platform <<<Android>>> :: Smart devices seem the platform of choice for small pedagogical applications that people use on their spare time, such as while waiting for the bus or an appointment, and the platform Android is the most widely available.
 
-* Milestones
+* Milestones for the basic application
 
-  1. A s
+  1. [ ] Prototype with game interface:
+     - [ ] Randomly generate predicates on addition and/or multiplications,
+     - [ ] presents predicates, scrolling from the top of the screen to the bottom, 
+     - [ ] detects the answer from the learner,
+     - [ ] gives feedback to learner.
+  2. [ ] Prototype with three pages:
+     - [ ] page "Menu"
+       - [ ] NEW GAME
+       - [ ] RESUME
+       - [ ] QUIT
+       - [ ] INFO
+     - [ ] page "Info"
+       - [ ] Developper
+       - [ ] Short descriptio
+     - [ ] page "Game"
+       - [ ] Correct
+       - [ ] Incorrect
+  3. [ ] Prototype with local database
+     - [ ] initially fill the local database with randomly generated predicates
+     - [ ] request predicates from the local databases
+     - [ ] update statistics of each predicates in the local database
+  4. [ ] Prototype with Network connection
+     - [ ] add button "Synch"
+     - [ ] Query predicates from server
+     - [ ] Send statistics to server
 
+* Desirable future features for experiments
+
+  * Predicate Import
+    - Produce predicates from ANKI flashcards  (e.g. {(A,a), (B,b)} yields {A=a?,A=b?,B=a?,B=b?))
+    - Produce predicates from image/video files and names (e.g. letters of sign language, words of sign language) 
+  * Predicate Scheduling
+    - Spaced Memorization algorithm to reschedule predicates 
+  * Sound
+    - Light bell sound when learner gives a correct answer
+    - Strong beep when learner gives an incorrect answer
+  * Feedback
+    - Questions scrolling down or static
+  * Learner answer
+    - Skip button (for the learner to signal ignorance rather than answering randomly)
+    - Flag button (for the learner to signal an <<<objectionable>>> predicate, either because it is unreadable or because it is offensive) 
+  * Real-time Gamification
+    - Negative rewards of amount N when the learner gives an incorrect answer (e.g. TapMath has an infinite negative reward)
+    - Positive Rewards of amount P when the learner gives a correct answer (e.g. one could imagine having only negative rewards)
+    - Negative reward for time passing (e.g. question scrolling down or timer)
+  * Off-time Gamification
+    - A brain shrinks on day without learner interaction, and slowly grows back when the learner interacts with the application on several consecutive days.
+    - Medals for X consecutive days with at least
+
+* Variables to measure and store in the databases
+
+  - Identification number of the version of the application
+  - Predicate
+  - Answer of the user
+  - Correct answer
+  - Time delay between question and answer
+  - Exact time and date of question and answer
+  - if applicable:
+    - time left in round
+    - number of previous failed question in round
+
+* Example of Hypothesis to test on persistence and learning
+
+  - Learner performs more errors when there is little time left in round.
+  - Learner performs answers more questions when they are grouped in round of known size than when they form an infinite sequence.
+
+* Related Work
+** <<<PyGame>>>
+** <<<TapMath>>>
+** <<<Anki>>>
+** <<<TuxMath>>>/<<<TuxType>>>
 
