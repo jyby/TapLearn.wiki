@@ -9,7 +9,7 @@
 
   We chose to use 
   - the programming language <<<Python>>> :: The programming language Python is simple and readable enough that scientists with a weak programming background might be able to edit the code of the application to activate or desactivate any feature they are interested in.
-  - the module PyGame :: The module PyGame is powerful enough to allow students following a Computer Science background (or at least in Engineering) to develop attractive *games*, such that their effect on the persistence of learners can be measured and compared.  One drawback of using PyGame is that it is not ported to Python 3 at the time [2015-02-24 Tue]. Hopefully, it won't be too difficult to port TapLearn to Python 3 once PyGame is itself ported to Python 3.
+  - the module PyGame :: The module PyGame is powerful enough to allow students following a Computer Science background (or at least in Engineering, such as EI3001/4001/4002 at the University of Chile) to develop attractive *games*, such that their effect on the persistence of learners can be measured and compared.  One drawback of using PyGame is that it is not ported to Python 3 at the time [2015-02-24 Tue]. Hopefully, it won't be too difficult to port TapLearn to Python 3 once PyGame is itself ported to Python 3.
   - the platform <<<Android>>> :: Smart devices seem the platform of choice for small pedagogical applications that people use on their spare time, such as while waiting for the bus or an appointment, and the platform Android is the most widely available.
 
 * Milestones for the basic application
