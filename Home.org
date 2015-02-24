@@ -3,8 +3,23 @@
 
 * Short Description
 
-  <<TapLearn>> is a generic example of pedagogical application with a touch interface, to be used to study the effect of various features on both =persistence= and =learning=. In its most basic version, the application downloads a sequence of predicates from a server, present them to the learner in a random order, each to be validated or refuted by the learner, gives feedback to the user and submits the user's answers to a central server for later studies. The features envisioned include the addition of animations, colors, sounds, spaced memorization techniques. The studies envisioned include the effect of those features on <<persistence>> (how frequently and how long the learner uses the application) and <<learning>> (how fast the learner progresses in his/her learning).
+  Once finished, <<<TapLearn>>> should be a generic example of pedagogical application with a touch interface, to be used to study the effect of various features on both persistence and learning. In its most basic version, the application downloads a sequence of predicates from a server, present them to the learner in a random order, each to be validated or refuted by the learner, gives feedback to the user and submits the user's answers to a central server for later studies. The features envisioned include the addition of animations, colors, sounds, spaced memorization techniques. The studies envisioned include the effect of those features on <<<persistence>>> (how frequently and how long the learner uses the application) and <<<learning>>> (how fast the learner progresses in his/her learning).
 
-* Current state
+* Technical details
+
+  We chose to use 
+  - the programming language =Python=
+  - the module =PyGame=
+  - the platform =Android=
+    
+  Our reasons are that
+  - The programming language =Python= is simple and readable enough that scientists with a weak programming background might be able to edit the code of the application to activate or desactivate any feature they are interested in.
+  - The module =PyGame= is powerful enough to allow students following a Computer Science background (or at least in Engineering) to develop attractive *games*, such that their effect on the persistence of learners can be measured and compared.
+  - Smart devices seem the platform of choice for small pedagogical applications that people use on their spare time, such as while waiting for the bus or an appointment, and 
+the platform =Android= is the most widely available.
+
+* Milestones
+
+  1. A s
 
 
