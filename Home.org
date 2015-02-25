@@ -14,14 +14,14 @@
 
 * Milestones for the basic application
 
-  1. [ ] Prototype with game interface:
-     - [ ] Randomly generate predicates on addition and/or multiplications,
-     - [ ] presents predicates, scrolling from the top of the screen to the bottom, 
-     - [ ] detects the answer from the learner,
-     - [ ] gives feedback to learner.
-  2. [ ] Prototype with three pages:
-     - [ ] page "Menu"
-       - [ ] NEW GAME
+  1. [X] Prototype with game interface:
+     - [X] Randomly generate predicates on addition and/or multiplications,
+     - [X] presents predicates, scrolling from the top of the screen to the bottom, 
+     - [X] detects the answer from the learner,
+     - [X] gives feedback to learner.
+  2. [-] Prototype with three pages:
+     - [-] page "Menu"
+       - [X] NEW GAME
        - [ ] RESUME
        - [ ] QUIT
        - [ ] INFO
