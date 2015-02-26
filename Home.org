@@ -1,92 +1,134 @@
 #+TITLE: TapLearn
-#+AUTHOR: Jeremy LeJyBy Barbay
+#+AUTHOR: Jérémy "Le JyBy" Barbay
+#+EMAIL: jeremy@barbay.cl
+#+DESCRIPTION: Documentation of initial project "TapLearn"
+#+KEYWORDS: Pedagogy, spaced retrieval
+#+LANGUAGE: en
+#+SELECT_TAGS: export
+#+EXCLUDE_TAGS: noexport
 
-* Short Description
+* Abstract
 
   Once finished, <<<TapLearn>>> should be a generic example of pedagogical application with a touch interface, to be used to study the effect of various features on both persistence and learning. In its most basic version, the application downloads a sequence of predicates from a server, present them to the learner in a random order, each to be validated or refuted by the learner, gives feedback to the user and submits the user's answers to a central server for later studies. The features envisioned include the addition of animations, colors, sounds, spaced memorization techniques. The studies envisioned include the effect of those features on <<<persistence>>> (how frequently and how long the learner uses the application) and <<<learning>>> (how fast the learner progresses in his/her learning).
 
-* Technical Choices
+* Introduction 
+** Motivations 
+  
+   Video games can be "addictive", or at the very least they can motivate users to spend a large amount of time performing repetitive tasks in front of their device.  Some video games are pedagogical, but those are usually not considered as addictive. The gamification of learning addictivities has performed better in this direction, but never to the point where such a "game" has been called "addictive". Is there a trade-off between motivation and pedagogy in the design of video-games, or is it possible to design applications which are at once pedagogical and motivating? And in both cases, what are the mechanisms which maximizes learning and motivation?
 
-  We chose to use 
-  - the programming language <<<Python>>> :: The programming language Python is simple and readable enough that scientists with a weak programming background might be able to edit the code of the application to activate or desactivate any feature they are interested in.
-  - the module PyGame :: The module PyGame is powerful enough to allow students following a Computer Science background (or at least in Engineering, such as EI3001/4001/4002 at the University of Chile) to develop attractive *games*, such that their effect on the persistence of learners can be measured and compared.  One drawback of using PyGame is that it is not ported to Python 3 at the time [2015-02-24 Tue]. Hopefully, it won't be too difficult to port TapLearn to Python 3 once PyGame is itself ported to Python 3.
-  - the platform <<<Android>>> :: Smart devices seem the platform of choice for small pedagogical applications that people use on their spare time, such as while waiting for the bus or an appointment, and the platform Android is the most widely available.
+   We propose a simple generic pedagogical game for memorization tasks, such that students in computer science can design their own variants and test the effect of their variants on the learning and motivation of users. This pedagogical game is developped in Python, a language taught in the first undergradute year, using the module Android of the open source library PyGame so that students can test their variants on Android device, and evaluate their effect by having their family and friends installing and playing it on their own phones.
 
-* Milestones for the basic application
 
-  1. [X] Prototype with game interface:
-     - [X] Randomly generate predicates on addition and/or multiplications,
-     - [X] presents predicates, scrolling from the top of the screen to the bottom, 
-     - [X] detects the answer from the learner,
-     - [X] gives feedback to learner.
-  2. [-] Prototype with three pages:
-     - [-] page "Menu"
-       - [X] NEW GAME
-       - [ ] RESUME
-       - [ ] QUIT
-       - [ ] INFO
-     - [ ] page "Info"
-       - [ ] Developper
-       - [ ] Short descriptio
-     - [ ] page "Game"
-       - [ ] Correct
-       - [ ] Incorrect
-  3. [ ] Prototype with local database
-     - [ ] initially fill the local database with randomly generated predicates
-     - [ ] request predicates from the local databases
-     - [ ] update statistics of each predicates in the local database
-  4. [ ] Prototype with Network connection
-     - [ ] add button "Synch"
-     - [ ] Query predicates from server
-     - [ ] Send statistics to server
+** Technical Choices
 
-* Desirable future features for experiments
+   We chose to use 
+   - the programming language <<<Python>>> :: The programming language Python is simple and readable enough that scientists with a weak programming background might be able to edit the code of the application to activate or desactivate any feature they are interested in.
+   - the module PyGame :: The module PyGame is powerful enough to allow students following a Computer Science background (or at least in Engineering, such as EI3001/4001/4002 at the University of Chile) to develop attractive *games*, such that their effect on the persistence of learners can be measured and compared.  One drawback of using PyGame is that it is not ported to Python 3 at the time [2015-02-24 Tue]. Hopefully, it won't be too difficult to port TapLearn to Python 3 once PyGame is itself ported to Python 3.
+   - the platform <<<Android>>> :: Smart devices seem the platform of choice for small pedagogical applications that people use on their spare time, such as while waiting for the bus or an appointment, and the platform Android is the most widely available.
 
-  * Predicate Import
-    - Produce predicates from ANKI flashcards  (e.g. {(A,a), (B,b)} yields {A=a?,A=b?,B=a?,B=b?))
-    - Produce predicates from image/video files and names (e.g. letters of sign language, words of sign language) 
-  * Predicate Scheduling
-    - Spaced Memorization algorithm to reschedule predicates 
-  * Sound
-    - Light bell sound when learner gives a correct answer
-    - Strong beep when learner gives an incorrect answer
-  * Feedback
-    - Questions scrolling down or static
-  * Learner answer
-    - Skip button (for the learner to signal ignorance rather than answering randomly)
-    - Flag button (for the learner to signal an <<<objectionable>>> predicate, either because it is unreadable or because it is offensive) 
-  * Real-time Gamification
-    - Negative rewards of amount N when the learner gives an incorrect answer (e.g. TapMath has an infinite negative reward)
-    - Positive Rewards of amount P when the learner gives a correct answer (e.g. one could imagine having only negative rewards)
-    - Negative reward for time passing (e.g. question scrolling down or timer)
-  * Off-time Gamification
-    - A brain shrinks on day without learner interaction, and slowly grows back when the learner interacts with the application on several consecutive days.
-    - Medals for X consecutive days with at least
+* Basic Application
+** Milestones for the basic application
 
-* Variables to measure and store in the databases
+   1. [X] Prototype with game interface:
+      - [X] Randomly generate predicates on addition and/or multiplications,
+      - [X] presents predicates, scrolling from the top of the screen to the bottom, 
+      - [X] detects the answer from the learner,
+      - [X] gives feedback to learner.
+   2. [-] Prototype with three pages:
+      - [-] page "Menu"
+       	- [X] NEW GAME
+       	- [ ] RESUME
+       	- [ ] QUIT
+       	- [ ] INFO
+      - [ ] page "Info"
+       	- [ ] Developper
+       	- [ ] Short descriptio
+      - [ ] page "Game"
+       	- [ ] Correct
+       	- [ ] Incorrect
+   3. [ ] Prototype with local database
+      - [ ] initially fill the local database with randomly generated predicates
+      - [ ] request predicates from the local databases
+      - [ ] update statistics of each predicates in the local database
+   4. [ ] Prototype with Network connection
+      - [ ] add button "Synch"
+      - [ ] Query predicates from server
+      - [ ] Send statistics to server
 
-  - Identification number of the version of the application
-  - Predicate
-  - Answer of the user
-  - Correct answer
-  - Time delay between question and answer
-  - Exact time and date of question and answer
-  - if applicable:
-    - time left in round
-    - number of previous failed question in round
+** Desirable future features for experiments
 
-* Example of Hypothesis to test on persistence and learning
+   * Predicate Import
+     - Produce predicates from ANKI flashcards  (e.g. {(A,a), (B,b)} yields {A=a?,A=b?,B=a?,B=b?))
+     - Produce predicates from image/video files and names (e.g. letters of sign language, words of sign language) 
+   * Predicate Scheduling
+     - Spaced Memorization algorithm to reschedule predicates 
+   * Sound
+     - Light bell sound when learner gives a correct answer
+     - Strong beep when learner gives an incorrect answer
+   * Feedback
+     - Questions scrolling down or static
+   * Learner answer
+     - Skip button (for the learner to signal ignorance rather than answering randomly)
+     - Flag button (for the learner to signal an <<<objectionable>>> predicate, either because it is unreadable or because it is offensive) 
+   * Real-time Gamification
+     - Negative rewards of amount N when the learner gives an incorrect answer (e.g. TapMath has an infinite negative reward)
+     - Positive Rewards of amount P when the learner gives a correct answer (e.g. one could imagine having only negative rewards)
+     - Negative reward for time passing (e.g. question scrolling down or timer)
+   * Off-time Gamification
+     - A brain shrinks on day without learner interaction, and slowly grows back when the learner interacts with the application on several consecutive days.
+     - Medals for X consecutive days with at least
 
-  - Learner performs more errors when there is little time left in round.
-  - Learner performs answers more questions when they are grouped in round of known size than when they form an infinite sequence.
+** Variables to measure and store in the databases
 
-* Related Work
-** <<<PyGame>>>
-   [[http://pygame.org/news.html][PyGame]] is a set of Python modules designed for writing games and multimedia programs, on top of the excellent SDL library. It is highly portable and runs on nearly every platform and operating system.  Pygame is free. Released under the GPL License, one can create open source, free, freeware, shareware, and commercial games with it. 
+   - Identification number of the version of the application
+   - Predicate
+   - Answer of the user
+   - Correct answer
+   - Time delay between question and answer
+   - Exact time and date of question and answer
+   - if applicable:
+     - time left in round
+     - number of previous failed question in round
 
-** <<<TapMath>>>
+* Applications
+** Example of Hypothesis to test on persistence and learning
 
-   [[https://play.google.com/store/apps/details?id=fr.lehovetzki.tapmath&hl=en][TapMath]] is a game programmed by Nicolas Lehovetzki to play practice mental computation based on addition, subtraction, and multiplication.  An operation scrolls down from the top of the screen, with two potential answers waiting at the bottom of the screen.  One must choose the right answer before the block reaches the bottom of the screen. The game is over at the first mistake.  It is available for [[https://play.google.com/store/apps/details?id=fr.lehovetzki.tapmath&hl=en][Android]] and [[https://itunes.apple.com/fr/app/tap-math-jeux-calcul-rapide/id820464618?mt=8][iPhone]] devices. On Android, one can compare one's global ranking with Google Play games services.  Dixit its author, it is "More fun than traditional math flash cards, kids love it and enjoy learning mathematics."  This app is free and designed for smartphones and tablets. 
+   - Learner performs more errors when there is little time left in round.
+   - Learner performs answers more questions when they are grouped in round of known size than when they form an infinite sequence.
+
+* APPENDIX
+** Space Retrieval
+
+   <<<Space Retrieval>>> is the theory that memory retention can be improved via spaced exposition to the material to be memorized.  The game SuperMemo made it popular, and it was later adopted by games such as DuoLingo and Anki.
+
+*** Choosing delay between expositions
+
+The article "Spaced Retrieval: Absolute Spacing Enhances Learning Regardless of Relative Spacing" by Jeffrey D. Karpicke and Althea Bauernschmidt, from 2011, compares the learning outcomes of variable and fixed interval for Space Retrieval. They conclude that there is not meaningful statistical difference of outcome between both, but their result do not seem very conclusive, and their experiments are on a small sample. An application such as TapLearn would allow to replicate their experiment on a much larger scale, and which much more parameters.
+
+*** COMMENT Choosing material to be reviewed
+
+According to a [[http://stackoverflow.com/questions/10865535/best-way-to-modify-and-generalize-spaced-repetition-software ][stack overflow post]], the article "Improving students' long-term knowledge retention through personalized review" by Lindsey, Shroyer, Pashler, and Mozer describesa machine learning algorithm that, given a set of students' timestamped correct and incorrect responses to a list of questions, estimates the probability of correct response for each (student, question)-pair.  At any given time, such an algorithm could tell you the question most at risk of being forgotten (lowest probability of correct response). Even more than that, it gives a sorted list of questions in decreasing risk of forgetting. And yet even more than this, it'll give you a number between 0 and 1 indicating the risk of forgetting, so that you can set a threshold like "Don't ask me questions for which the probability of forgetting is less than 5%".
+
+** Pedagogical Games
+*** <<<SuperMemo>>>
+
+[[http://en.wikipedia.org/wiki/SuperMemo][SuperMemo]] is a learning method and software package developed by SuperMemo World and SuperMemo R&D with Piotr Woźniak 
+
+
+*** <<<Anki>>>
+
+[[http://en.wikipedia.org/wiki/Anki_%28software%29][Anki]] is a spaced retrieval flashcard program. Anki (暗記) is the Japanese word for memorization.  It can be considered as a free variant of SuperMemo, one of the main differences (aside from the price) being the availability of decks of flashcards, when SuperMemo rather recommends that each leaner constitute one's own deck of flashcards.  Dixit Wikipedia, "The cards are presented using HTML and may include text, images, sounds, videos, and LaTeX equations. The decks of cards, along with the user's statistics, are stored in the open SQLite format.". Dixit users, the flashcards of the decks on [[https://ankiweb.net/][AnkiWeb]] cannot be trusted too much as they often contains mistakes.
+
+It might be interesting to import the flashcard decks publically available for Anki into TapLearn, so that
+1. TapLearn presents a "gamified" version of Anki,
+2. the central server of TapLearn can suggest corrections on the decks from Anki based on the learner interactions with the cards.
+
+*** <<<DuoLingo>>> 
+*** <<<TapMath>>>
+
+ TapMath is a game on the Android Market which permits to practice simple computation such as additions, substractions and multiplications between numbers from 0 to 12.  It was programmed by Nicolas Lehovetzki.  An operation scrolls down from the top of the screen, with two potential answers waiting at the bottom of the screen.  One must choose the right answer before the block reaches the bottom of the screen. Given a correct answer, the question rises sligthly, buying out more time.  Given an incorrect answer, the game ends and the score is displayed.  An extra menu shows the 5 best scores, and display the best scores among Google+ contacts and globally, for time period ranging from today to forever.
+
+It is available for [[https://play.google.com/store/apps/details?id=fr.lehovetzki.tapmath&hl=en][Android]] and [[https://itunes.apple.com/fr/app/tap-math-jeux-calcul-rapide/id820464618?mt=8][iPhone]] devices. On Android, one can compare one's global ranking with Google Play games services.  Dixit its author, it is "More fun than traditional math flash cards, kids love it and enjoy learning mathematics."  This app is free and designed for smartphones and tablets.
 
 At the time of this report [2015-02-25 Wed], the last update was on [2014-12-09 Tue], with 10,000 - 50,000 installs and 305 reports averaging a note of 4.1, with the following distribution:
 | ***** | 176 |
@@ -98,26 +140,19 @@ At the time of this report [2015-02-25 Wed], the last update was on [2014-12-09 
 Positive comments frequently mentions its "addictive" property, while negative comments are uninformative.
 
 
-** <<<SuperMemo>>>
-
-[[http://en.wikipedia.org/wiki/SuperMemo][SuperMemo]] is a learning method and software package developed by SuperMemo World and SuperMemo R&D with Piotr Woźniak 
-
-
-** <<<Anki>>>
-
-[[http://en.wikipedia.org/wiki/Anki_%28software%29][Anki]] is a spaced repetition flashcard program. Anki (暗記) is the Japanese word for memorization.  It can be considered as a free variant of SuperMemo, one of the main differences (aside from the price) being the availability of decks of flashcards, when SuperMemo rather recommends that each leaner constitute one's own deck of flashcards.  Dixit Wikipedia, "The cards are presented using HTML and may include text, images, sounds, videos, and LaTeX equations. The decks of cards, along with the user's statistics, are stored in the open SQLite format.". Dixit users, the flashcards of the decks on [[https://ankiweb.net/][AnkiWeb]] cannot be trusted too much as they often contains mistakes.
-
-It might be interesting to import the flashcard decks publically available for Anki into TapLearn, so that
-1. TapLearn presents a "gamified" version of Anki,
-2. the central server of TapLearn can suggest corrections on the decks from Anki based on the learner interactions with the cards.
-
-
-** <<<Tux4kids>>>: from <<<TuxMath>>> to <<<TuxType>>>
+*** <<<Tux4kids>>>: from <<<TuxMath>>> to <<<TuxType>>>
 
 [[http://tux4kids.alioth.debian.org/][Tux4Kids]] is a serie of open source pedagogical games for children.
 
 - TuxMath aims to teach arithmetic skills while  defending penguins from incoming comets.
 - [[http://tux4kids.alioth.debian.org/tuxtyping.php][TuxTyping]] aims to teach how to type on a keyboard, also while defending penguins from incoming comets.
+
+
+** Programming Tools
+*** <<<Python>>>
+*** <<<PyGame>>>
+    [[http://pygame.org/news.html][PyGame]] is a set of Python modules designed for writing games and multimedia programs, on top of the excellent SDL library. It is highly portable and runs on nearly every platform and operating system.  Pygame is free. Released under the GPL License, one can create open source, free, freeware, shareware, and commercial games with it. 
+*** <<<PyGame/Android>>>
 
 
 
