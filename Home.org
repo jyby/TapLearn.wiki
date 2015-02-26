@@ -55,46 +55,90 @@
       - [ ] Query predicates from server
       - [ ] Send statistics to server
 
-** Desirable future features for experiments
-
-   * Predicate Import
-     - Produce predicates from ANKI flashcards  (e.g. {(A,a), (B,b)} yields {A=a?,A=b?,B=a?,B=b?))
-     - Produce predicates from image/video files and names (e.g. letters of sign language, words of sign language) 
-   * Predicate Scheduling
-     - Spaced Memorization algorithm to reschedule predicates 
-   * Sound
-     - Light bell sound when learner gives a correct answer
-     - Strong beep when learner gives an incorrect answer
-   * Feedback
-     - Questions scrolling down or static
-   * Learner answer
-     - Skip button (for the learner to signal ignorance rather than answering randomly)
-     - Flag button (for the learner to signal an <<<objectionable>>> predicate, either because it is unreadable or because it is offensive) 
-   * Real-time Gamification
-     - Negative rewards of amount N when the learner gives an incorrect answer (e.g. TapMath has an infinite negative reward)
-     - Positive Rewards of amount P when the learner gives a correct answer (e.g. one could imagine having only negative rewards)
-     - Negative reward for time passing (e.g. question scrolling down or timer)
-   * Off-time Gamification
-     - A brain shrinks on day without learner interaction, and slowly grows back when the learner interacts with the application on several consecutive days.
-     - Medals for X consecutive days with at least
-
 ** Variables to measure and store in the databases
 
-   - Identification number of the version of the application
-   - Predicate
-   - Answer of the user
-   - Correct answer
-   - Time delay between question and answer
-   - Exact time and date of question and answer
-   - if applicable:
-     - time left in round
-     - number of previous failed question in round
+    1. Identification number of the version of the application
+    2. Predicate
+    3. Answer of the learner
+    4. Correct answer
+    5. Time delay between (full) question and answer
+    6. Time since begining of learning session
+    7. Exact time and date of question and answer
+    8. if applicable:
+       - time left in round
+       - number of previous failed question in round
+       - Time delay between first and second part of question.
+    9. Information about learner at time of interaction:
+       - age
+       - gender
+       - native culture
+       - nationality
 
 * Applications
-** Example of Hypothesis to test on persistence and learning
+** Experimental protocol 
+   2. Choose an hypothesis (e.g. "Bright colors improves persistence with learners of age less than 12")
+   3. Develop several versions of the game testing this hypothesis
+   4. Divide students in as many groups as version
+   5. Assign randomly one version to each group
+   6. have them play the same amount of time (enforce 5mns a day with builtin measurement, put incentives to play longer, check each week)
+   7. analize results to validate or not hypothesis.
 
-   - Learner performs more errors when there is little time left in round.
-   - Learner performs answers more questions when they are grouped in round of known size than when they form an infinite sequence.
+** Potential Pedagogical Themes 
+   Any theme which can be represented as Flashcards should be considered, but we consider in particular those such that 1) the flashcard can be generated automatically, 2) the learners can collectively check the correctness of the information and 3) the learners can collectively classify the difficulty and cognitive dependencies between the informations.
+
+    1. [ ] Simple Additions
+    2. [ ] Multiplication Tables
+    3. [ ] Letters of the Sign Language
+    4. [ ] Words of the Sign Language
+    5. [ ] Pictures/Words in a foreign Language
+    6. [ ] Names/Faces of people 
+    7. [ ] Names/Faces of History Figures
+    8. [ ] Sound/Name/Drawing of Music Notes
+    9. [ ] Sound/Name/Drawing of Music Chord
+    10. [ ] Spelling
+    11. [ ] Any short text association 
+** Desirable future features for experiments
+*** Skip and Flag buttons
+    :LOGBOOK:
+    - State "TODO"       from ""           [2015-02-20 Fri 20:27]
+    :END:
+    - Right :: Correct
+    - Left :: Incorrect
+    - Down :: Skip  (I don't know)
+    - Up :: FLAG (as wrong or inadequate)
+*** Predicate Import
+**** Produce predicates from ANKI flashcards  (e.g. {(A,a), (B,b)} yields {A=a?,A=b?,B=a?,B=b?))
+**** Produce predicates from image/video files and names (e.g. letters of sign language, words of sign language)
+*** Predicate Scheduling
+**** Spaced Memorization algorithm to reschedule predicates
+*** Sound
+**** Light bell sound when learner gives a correct answer
+**** Strong beep when learner gives an incorrect answer
+*** Feedback
+**** Questions scrolling down or static
+*** Learner answer
+**** Skip button (for the learner to signal ignorance rather than answering randomly)
+**** Flag button (for the learner to signal an <<<objectionable>>> predicate, either because it is unreadable or because it is offensive)
+*** Real-time Gamification
+**** Negative rewards of amount N when the learner gives an incorrect answer (e.g. TapMath has an infinite negative reward)
+**** Positive Rewards of amount P when the learner gives a correct answer (e.g. one could imagine having only negative rewards)
+**** Negative reward for time passing (e.g. question scrolling down or timer)
+*** Off-time Gamification
+**** A brain shrinks on day without learner interaction, and slowly grows back when the learner interacts with the application on several consecutive days.
+**** Medals for X consecutive days with at least
+
+** Example of Hypothesis to test on persistence and learning
+*** Exponentially spaced retrieval favors learning more than constant spaced retrieval. 
+*** Bright colors improves persistence with learners of age less than 12.
+*** Learner answers more questions when they are grouped in round of known size than when they form an infinite sequence.
+*** Learner performs more errors when there is little time left in round/session.
+*** The way wrong answers are generated in TapLearn affects the learning rate.
+    - I can see [0/3] basic ways to generate wrong answers:
+      1. [ ] For d in {-1,1},t in {1,2,3} at random, according to t, (x+d)*y=z or x*(y+d)=z or x*y=z+d
+      2. [ ] For d in {-1,1},t in {1,2} at random, according to t, (x+d)*y=z or x*(y+d)=z
+      3. [ ] For x,y,z at random, question x+y=z?
+*** Making the red flash of a wrong answer last longer, with a reveal of the correct answer,  make learners learn faster.
+*** A version of the game which progressively reveals the answer (maybe by changing the color progrssively?) while the question scrolls down will help people learning better.
 
 * APPENDIX
 ** Space Retrieval
@@ -112,12 +156,32 @@ According to a [[http://stackoverflow.com/questions/10865535/best-way-to-modify-
 ** Pedagogical Games
 *** <<<SuperMemo>>>
 
-[[http://en.wikipedia.org/wiki/SuperMemo][SuperMemo]] is a learning method and software package developed by SuperMemo World and SuperMemo R&D with Piotr Woźniak 
+[[http://en.wikipedia.org/wiki/SuperMemo][SuperMemo]] is a learning method and software package developed by SuperMemo World and SuperMemo R&D with Piotr Woźniak. Based on self-experimentation, Woźniak wrote the first version of the algorithm in December 1987 and has suggested since then a sequence of algorithms for identifying both which items to review and when to review them: the current version of SuperMemo uses the 15th version of this algorithm, SM-15.
 
+One of the most widely implemented algorithms is [[http://www.supermemo.com/english/ol/sm2.htm][SuperMemo 2]], due to complications of the algorithms starting with the 3rd version, SM-3: dixit [[http://en.wikipedia.org/wiki/SuperMemo][Wikipedia]], "The SM-2 algorithm uses the performance on a card to schedule only that card, while SM-3 and newer algorithms use card performance to schedule that card and similar cards. The additional optimizations sometimes yield perverse results – answering "hard" on a card may yield an interval longer than answering "easy" on a card – and are criticized as reducing the robustness of the algorithm, making it more sensitive to variations – non-uniform difficulty of cards (a problem in versions 4 to 6, according to Wozniak), inconsistencies in studying, and so forth.[9] Wozniak disagreed with the criticism, but noted that in practice the other factors affecting study make it not very important."
 
 *** <<<Anki>>>
 
 [[http://en.wikipedia.org/wiki/Anki_%28software%29][Anki]] is a spaced retrieval flashcard program. Anki (暗記) is the Japanese word for memorization.  It can be considered as a free variant of SuperMemo, one of the main differences (aside from the price) being the availability of decks of flashcards, when SuperMemo rather recommends that each leaner constitute one's own deck of flashcards.  Dixit Wikipedia, "The cards are presented using HTML and may include text, images, sounds, videos, and LaTeX equations. The decks of cards, along with the user's statistics, are stored in the open SQLite format.". Dixit users, the flashcards of the decks on [[https://ankiweb.net/][AnkiWeb]] cannot be trusted too much as they often contains mistakes.
+
+While originally available only as a website, it is now available on Android devices as [[https://play.google.com/store/apps/details?id=com.ichi2.anki&hl=en][AnkiDroid]], with many advanced features
+  - support for flashcard content as text, images, sounds and LaTeX;
+  - spaced repetition (supermemo 2 algorithm);
+  - text-to-speech integration;
+  - more than 6000 premade decks;
+  - progress widget;
+  - detailed statistics;
+  - syncing with AnkiWeb; and
+  - open source.
+
+At the time of this writing [2015-02-26 Thu], the last update was on [2015-01-28 Wed], with  1,000,000 - 5,000,000 installs and 17,742 reports, where both positive and negative comments frequently mention the high number of options of the applications. Its average note is 4.5, with the following distribution:
+| ***** | 12,623 |
+| ****  |  2,824 |
+| ***   |    941 |
+| **    |    475 |
+| *     |    874 |
+
+
 
 It might be interesting to import the flashcard decks publically available for Anki into TapLearn, so that
 1. TapLearn presents a "gamified" version of Anki,
@@ -130,14 +194,13 @@ It might be interesting to import the flashcard decks publically available for A
 
 It is available for [[https://play.google.com/store/apps/details?id=fr.lehovetzki.tapmath&hl=en][Android]] and [[https://itunes.apple.com/fr/app/tap-math-jeux-calcul-rapide/id820464618?mt=8][iPhone]] devices. On Android, one can compare one's global ranking with Google Play games services.  Dixit its author, it is "More fun than traditional math flash cards, kids love it and enjoy learning mathematics."  This app is free and designed for smartphones and tablets.
 
-At the time of this report [2015-02-25 Wed], the last update was on [2014-12-09 Tue], with 10,000 - 50,000 installs and 305 reports averaging a note of 4.1, with the following distribution:
+At the time of this writing [2015-02-25 Wed], the last update was on [2014-12-09 Tue], with 10,000 - 50,000 installs and 305 reports, where positive comments frequently mentions its "addictive" property, and where negative comments are uninformative. Its average note is 4.1 with the following distribution:
 | ***** | 176 |
 | ****  |  56 |
 | ***   |  28 |
 | **    |  16 |
 | *     |  29 |
 
-Positive comments frequently mentions its "addictive" property, while negative comments are uninformative.
 
 
 *** <<<Tux4kids>>>: from <<<TuxMath>>> to <<<TuxType>>>
@@ -151,7 +214,9 @@ Positive comments frequently mentions its "addictive" property, while negative c
 ** Programming Tools
 *** <<<Python>>>
 *** <<<PyGame>>>
-    [[http://pygame.org/news.html][PyGame]] is a set of Python modules designed for writing games and multimedia programs, on top of the excellent SDL library. It is highly portable and runs on nearly every platform and operating system.  Pygame is free. Released under the GPL License, one can create open source, free, freeware, shareware, and commercial games with it. 
+
+    [[http://pygame.org/][PyGame]] is a set of Python modules designed for writing games and multimedia programs, on top of the excellent SDL library. It is highly portable and runs on nearly every platform and operating system.  Pygame is free. Released under the GPL License, one can create open source, free, freeware, shareware, and commercial games with it. 
+
 *** <<<PyGame/Android>>>
 
 
