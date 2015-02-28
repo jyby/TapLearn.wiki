@@ -42,11 +42,10 @@
       - [ ] page "Stats"
       - [X] page "Game"
    3. [-] Prototype installed on an Android device
-      1. [X] INSTALL Python 2.7 http://python.org/download/releases/2.7.2/ (PGS4A is not compatible with Python 3 at this time.)
-      2. [X] INSTALL Java Development Kit. http://www.oracle.com/technetwork/java/javase/downloads/index.html
-      3. [X] INSTALL Android Device Drivers. modern versions of Linux and OS X should just work. If you can’t access your device, you may need to read:
-	 http://developer.android.com/guide/developing/device.html#setting-up
-      4. [ ] INSTALL PyGame for Android (PGS4A) http://pygame.renpy.org/
+      1. [X] INSTALL Python 2.7 (PGS4A is not compatible with Python 3 at this time.)
+      2. [X] INSTALL Java Development Kit. 
+      3. [X] INSTALL Android Device Drivers.
+      4. [ ] INSTALL PyGame for Android (PGS4A) from http://pygame.renpy.org/
    4. [ ] Prototype with local database
       - [ ] initially fill the local database with randomly generated predicates
       - [ ] request predicates from the local databases
