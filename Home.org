@@ -39,15 +39,17 @@
    2. [-] Prototype with three pages:
       - [-] page "Menu"
        	- [X] NEW GAME
-       	- [ ] RESUME
-       	- [ ] QUIT
+       	- [X] RESUME
+       	- [X] QUIT
+	- [X] STATS
        	- [ ] INFO
       - [ ] page "Info"
        	- [ ] Developper
-       	- [ ] Short descriptio
-      - [ ] page "Game"
-       	- [ ] Correct
-       	- [ ] Incorrect
+       	- [ ] Short description
+      - [ ] page "Stats"
+      - [X] page "Game"
+       	- [X] Correct
+       	- [X] Incorrect
    3. [ ] Prototype with local database
       - [ ] initially fill the local database with randomly generated predicates
       - [ ] request predicates from the local databases
@@ -56,6 +58,11 @@
       - [ ] add button "Synch"
       - [ ] Query predicates from server
       - [ ] Send statistics to server
+   5. [ ] Prototype with Flash Cards
+      - [ ] Show at first one face of the card, then
+      - [ ] the second face of the card when user press a key
+      - [ ] ?Load flash cards from an Anki Deck?
+   6. [ ] Prototype 
 
 ** Variables to measure and store in the databases
 
@@ -221,5 +228,21 @@ At the time of this writing [2015-02-25 Wed], the last update was on [2014-12-09
 
 *** <<<PyGame/Android>>>
 
+**** SETUP PyGame/Android
+     You can find more detailed instructions to set-up PyGame for Android on the page http://pygame.renpy.org/android-packaging.html. Here is a summary:
+
+      1. Download the elements required:
+	 1) [X] Java Development Kit. http://www.oracle.com/technetwork/java/javase/downloads/index.html
+	 2) [X] Python 2.7 http://python.org/download/releases/2.7.2/ (PGS4A is not compatible with Python 3 at this time.)
+	 3) [X] Android Device Drivers. modern versions of Linux and OS X should just work. If you can’t access your device, you may need to read:
+	    http://developer.android.com/guide/developing/device.html#setting-up
+	 4) [X] PGS4A Itself. http://pygame.renpy.org/
+      2. In the PGS4A folder,
+	 1) Use the android.py installsdk command to install the Android SDK and set up your development environment. It will
+	    1. [X] Test if JDK is working by compiling a short program
+	    2. [X] Download Apache Ant
+	    3. [ ] Download the Android SDK
+	 2) Use the android.py configure command to configure Android-specific settings in your game.
+	 3) Use the android.py build command to build a package, and to install the package on your device.
 
 
