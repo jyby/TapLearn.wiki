@@ -29,7 +29,7 @@
    - the platform <<<Android>>> :: Smart devices seem the platform of choice for small pedagogical applications that people use on their spare time, such as while waiting for the bus or an appointment, and the platform Android is the most widely available.
 
 * Basic Application
-** Milestones for the basic application
+** Milestones for the basic application [16%]
 
    1. [X] Prototype with game interface:
       - [X] Randomly generate predicates on addition and/or multiplications,
@@ -40,9 +40,9 @@
       - [-] page "Menu"
        	- [X] NEW GAME
        	- [X] RESUME
-       	- [X] QUIT
 	- [X] STATS
        	- [ ] INFO
+       	- [X] QUIT
       - [ ] page "Info"
        	- [ ] Developper
        	- [ ] Short description
@@ -50,19 +50,24 @@
       - [X] page "Game"
        	- [X] Correct
        	- [X] Incorrect
-   3. [ ] Prototype with local database
+   3. [-] Prototype installed on an Android device
+      1. [X] INSTALL Python 2.7 http://python.org/download/releases/2.7.2/ (PGS4A is not compatible with Python 3 at this time.)
+      2. [X] INSTALL Java Development Kit. http://www.oracle.com/technetwork/java/javase/downloads/index.html
+      3. [X] INSTALL Android Device Drivers. modern versions of Linux and OS X should just work. If you can’t access your device, you may need to read:
+	 http://developer.android.com/guide/developing/device.html#setting-up
+      4. [ ] INSTALL PyGame for Android (PGS4A) http://pygame.renpy.org/
+   4. [ ] Prototype with local database
       - [ ] initially fill the local database with randomly generated predicates
       - [ ] request predicates from the local databases
       - [ ] update statistics of each predicates in the local database
-   4. [ ] Prototype with Network connection
+   5. [ ] Prototype with Network connection
       - [ ] add button "Synch"
       - [ ] Query predicates from server
       - [ ] Send statistics to server
-   5. [ ] Prototype with Flash Cards
+   6. [ ] Prototype with Flash Cards
       - [ ] Show at first one face of the card, then
       - [ ] the second face of the card when user press a key
       - [ ] ?Load flash cards from an Anki Deck?
-   6. [ ] Prototype 
 
 ** Variables to measure and store in the databases
 
@@ -163,6 +168,25 @@ The article "Spaced Retrieval: Absolute Spacing Enhances Learning Regardless of 
 According to a [[http://stackoverflow.com/questions/10865535/best-way-to-modify-and-generalize-spaced-repetition-software ][stack overflow post]], the article "Improving students' long-term knowledge retention through personalized review" by Lindsey, Shroyer, Pashler, and Mozer describesa machine learning algorithm that, given a set of students' timestamped correct and incorrect responses to a list of questions, estimates the probability of correct response for each (student, question)-pair.  At any given time, such an algorithm could tell you the question most at risk of being forgotten (lowest probability of correct response). Even more than that, it gives a sorted list of questions in decreasing risk of forgetting. And yet even more than this, it'll give you a number between 0 and 1 indicating the risk of forgetting, so that you can set a threshold like "Don't ask me questions for which the probability of forgetting is less than 5%".
 
 ** Pedagogical Games
+*** <<<TapMath>>>
+
+ TapMath is a game on the Android Market which permits to practice simple computation such as additions, substractions and multiplications between numbers from 0 to 12.  It was programmed by Nicolas Lehovetzki.  An operation scrolls down from the top of the screen, with two potential answers waiting at the bottom of the screen.  One must choose the right answer before the block reaches the bottom of the screen. Given a correct answer, the question rises sligthly, buying out more time.  Given an incorrect answer, the game ends and the score is displayed.  An extra menu shows the 5 best scores, and display the best scores among Google+ contacts and globally, for time period ranging from today to forever.
+
+It is available for [[https://play.google.com/store/apps/details?id=fr.lehovetzki.tapmath&hl=en][Android]] and [[https://itunes.apple.com/fr/app/tap-math-jeux-calcul-rapide/id820464618?mt=8][iPhone]] devices. On Android, one can compare one's global ranking with Google Play games services.  Dixit its author, it is "More fun than traditional math flash cards, kids love it and enjoy learning mathematics."  This app is free and designed for smartphones and tablets.
+
+At the time of this writing [2015-02-25 Wed], the last update was on [2014-12-09 Tue], with 10,000 - 50,000 installs and 305 reports, where positive comments frequently mentions its "addictive" property, and where negative comments are uninformative. Its average note is 4.1 with the following distribution:
+| ***** | 176 |
+| ****  |  56 |
+| ***   |  28 |
+| **    |  16 |
+| *     |  29 |
+
+The following screenshots summarize the look and feel of the application:
+[[ScreenShots/TapMath/initScreen.png]]
+[[ScreenShots/TapMath/score0.png]]
+[[ScreenShots/TapMath/score14.png]]
+[[ScreenShots/TapMath/gameOver.png]]
+
 *** <<<SuperMemo>>>
 
 [[http://en.wikipedia.org/wiki/SuperMemo][SuperMemo]] is a learning method and software package developed by SuperMemo World and SuperMemo R&D with Piotr Woźniak. Based on self-experimentation, Woźniak wrote the first version of the algorithm in December 1987 and has suggested since then a sequence of algorithms for identifying both which items to review and when to review them: the current version of SuperMemo uses the 15th version of this algorithm, SM-15.
@@ -197,18 +221,6 @@ It might be interesting to import the flashcard decks publically available for A
 2. the central server of TapLearn can suggest corrections on the decks from Anki based on the learner interactions with the cards.
 
 *** <<<DuoLingo>>> 
-*** <<<TapMath>>>
-
- TapMath is a game on the Android Market which permits to practice simple computation such as additions, substractions and multiplications between numbers from 0 to 12.  It was programmed by Nicolas Lehovetzki.  An operation scrolls down from the top of the screen, with two potential answers waiting at the bottom of the screen.  One must choose the right answer before the block reaches the bottom of the screen. Given a correct answer, the question rises sligthly, buying out more time.  Given an incorrect answer, the game ends and the score is displayed.  An extra menu shows the 5 best scores, and display the best scores among Google+ contacts and globally, for time period ranging from today to forever.
-
-It is available for [[https://play.google.com/store/apps/details?id=fr.lehovetzki.tapmath&hl=en][Android]] and [[https://itunes.apple.com/fr/app/tap-math-jeux-calcul-rapide/id820464618?mt=8][iPhone]] devices. On Android, one can compare one's global ranking with Google Play games services.  Dixit its author, it is "More fun than traditional math flash cards, kids love it and enjoy learning mathematics."  This app is free and designed for smartphones and tablets.
-
-At the time of this writing [2015-02-25 Wed], the last update was on [2014-12-09 Tue], with 10,000 - 50,000 installs and 305 reports, where positive comments frequently mentions its "addictive" property, and where negative comments are uninformative. Its average note is 4.1 with the following distribution:
-| ***** | 176 |
-| ****  |  56 |
-| ***   |  28 |
-| **    |  16 |
-| *     |  29 |
 
 
 
@@ -229,20 +241,4 @@ At the time of this writing [2015-02-25 Wed], the last update was on [2014-12-09
 *** <<<PyGame/Android>>>
 
 **** SETUP PyGame/Android
-     You can find more detailed instructions to set-up PyGame for Android on the page http://pygame.renpy.org/android-packaging.html. Here is a summary:
-
-      1. Download the elements required:
-	 1) [X] Java Development Kit. http://www.oracle.com/technetwork/java/javase/downloads/index.html
-	 2) [X] Python 2.7 http://python.org/download/releases/2.7.2/ (PGS4A is not compatible with Python 3 at this time.)
-	 3) [X] Android Device Drivers. modern versions of Linux and OS X should just work. If you can’t access your device, you may need to read:
-	    http://developer.android.com/guide/developing/device.html#setting-up
-	 4) [X] PGS4A Itself. http://pygame.renpy.org/
-      2. In the PGS4A folder,
-	 1) Use the android.py installsdk command to install the Android SDK and set up your development environment. It will
-	    1. [X] Test if JDK is working by compiling a short program
-	    2. [X] Download Apache Ant
-	    3. [ ] Download the Android SDK
-	 2) Use the android.py configure command to configure Android-specific settings in your game.
-	 3) Use the android.py build command to build a package, and to install the package on your device.
-
-
+     You can find more detailed instructions to set-up PyGame for Android on the page http://pygame.renpy.org/android-packaging.html. 
