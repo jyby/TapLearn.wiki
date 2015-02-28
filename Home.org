@@ -29,23 +29,23 @@
    - the platform <<<Android>>> :: Smart devices seem the platform of choice for small pedagogical applications that people use on their spare time, such as while waiting for the bus or an appointment, and the platform Android is the most widely available.
 
 * Basic Application
-** Milestones for the basic application [16%]
+** Milestones for the basic application [14%]
 
    1. [X] Prototype with game interface:
       - [X] Randomly generate predicates on addition and/or multiplications,
       - [X] presents predicates, scrolling from the top of the screen to the bottom, 
       - [X] detects the answer from the learner,
-      - [X] gives feedback to learner.
-   2. [-] Prototype with three pages:
-      - [X] page "Menu"
-      - [ ] page "Info"
-      - [ ] page "Stats"
-      - [X] page "Game"
-   3. [-] Prototype installed on an Android device
+      - [X] gives feedback to the learner.
+   2. [-] Prototype installed on an Android device
       1. [X] INSTALL Python 2.7 (PGS4A is not compatible with Python 3 at this time.)
       2. [X] INSTALL Java Development Kit. 
       3. [X] INSTALL Android Device Drivers.
       4. [ ] INSTALL PyGame for Android (PGS4A) from http://pygame.renpy.org/
+   3. [-] Prototype with three pages:
+      - [X] page "Menu"
+      - [X] page "Game"
+      - [ ] page "Info"
+      - [ ] page "Stats"
    4. [ ] Prototype with local database
       - [ ] initially fill the local database with randomly generated predicates
       - [ ] request predicates from the local databases
@@ -56,8 +56,9 @@
       - [ ] Send statistics to server
    6. [ ] Prototype with Flash Cards
       - [ ] Show at first one face of the card, then
-      - [ ] the second face of the card when user press a key
+      - [ ] the second face of the card when the learner press a key
       - [ ] ?Load flash cards from an Anki Deck?
+   7. [ ] Release of Beta and Testing by first users
 
 ** Variables to measure and store in the databases
 
