@@ -37,19 +37,10 @@
       - [X] detects the answer from the learner,
       - [X] gives feedback to learner.
    2. [-] Prototype with three pages:
-      - [-] page "Menu"
-       	- [X] NEW GAME
-       	- [X] RESUME
-	- [X] STATS
-       	- [ ] INFO
-       	- [X] QUIT
+      - [X] page "Menu"
       - [ ] page "Info"
-       	- [ ] Developper
-       	- [ ] Short description
       - [ ] page "Stats"
       - [X] page "Game"
-       	- [X] Correct
-       	- [X] Incorrect
    3. [-] Prototype installed on an Android device
       1. [X] INSTALL Python 2.7 http://python.org/download/releases/2.7.2/ (PGS4A is not compatible with Python 3 at this time.)
       2. [X] INSTALL Java Development Kit. http://www.oracle.com/technetwork/java/javase/downloads/index.html
