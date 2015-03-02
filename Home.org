@@ -145,10 +145,19 @@
 *** Making the red flash of a wrong answer last longer, with a reveal of the correct answer,  make learners learn faster.
 *** A version of the game which progressively reveals the answer (maybe by changing the color progrssively?) while the question scrolls down will help people learning better.
 
-* APPENDIX
-** Space Retrieval
+* NOTES
+** Gamification
+   The term <<<gamification>>> refers to the act of rendering a common task more atractive by incoporating in it elements from games, such as scores and social ranking.
 
-   <<<Space Retrieval>>> is the theory that memory retention can be improved via spaced exposition to the material to be memorized.  The game SuperMemo made it popular, and it was later adopted by games such as DuoLingo and Anki.
+Some pedagogical applications based on Spaced retrieval features important gamification aspects:
+- In DuoLingo (2012), the learner is encouraged to exercise 
+  1. daily by displaying a streak and earning bonus points on streaks which length is a multiple of 5,
+  2. for a minimum amount each day, week and month, by displaying the corresponding social rankings among the duolingo contacts of the learner.
+- In [[http://forum.koohii.com/viewtopic.php?id=6763][AnkiWarrior]] (2010) and its successor [[http://forum.koohii.com/viewtopic.php?pid=172878][AnkiEmperor]] (2012), the learner earns points by reviewing flashcards, which can be used to buy elements in a small management game.
+
+** Spaced Retrieval
+
+   <<<Spaced Retrieval>>> [[http://en.wikipedia.org/wiki/Spaced_retrieval][Wikipedia]] is the theory that memory retention can be improved via spaced exposition to the material to be memorized.  The game SuperMemo made it popular, and it was later adopted by games such as DuoLingo and Anki.
 
 *** Choosing delay between expositions
 
@@ -158,7 +167,7 @@ The article "Spaced Retrieval: Absolute Spacing Enhances Learning Regardless of 
 
 According to a [[http://stackoverflow.com/questions/10865535/best-way-to-modify-and-generalize-spaced-repetition-software ][stack overflow post]], the article "Improving students' long-term knowledge retention through personalized review" by Lindsey, Shroyer, Pashler, and Mozer describesa machine learning algorithm that, given a set of students' timestamped correct and incorrect responses to a list of questions, estimates the probability of correct response for each (student, question)-pair.  At any given time, such an algorithm could tell you the question most at risk of being forgotten (lowest probability of correct response). Even more than that, it gives a sorted list of questions in decreasing risk of forgetting. And yet even more than this, it'll give you a number between 0 and 1 indicating the risk of forgetting, so that you can set a threshold like "Don't ask me questions for which the probability of forgetting is less than 5%".
 
-** Pedagogical Games
+** Pedagogical Applications
 *** <<<TapMath>>>
 
  TapMath is a game on the Android Market which permits to practice simple computation such as additions, substractions and multiplications between numbers from 0 to 12.  It was programmed by Nicolas Lehovetzki.  An operation scrolls down from the top of the screen, with two potential answers waiting at the bottom of the screen.  One must choose the right answer before the block reaches the bottom of the screen. Given a correct answer, the question rises sligthly, buying out more time.  Given an incorrect answer, the game ends and the score is displayed.  An extra menu shows the 5 best scores, and display the best scores among Google+ contacts and globally, for time period ranging from today to forever.
@@ -183,7 +192,6 @@ The following screenshots summarize the look and feel of the application:
 [[http://en.wikipedia.org/wiki/SuperMemo][SuperMemo]] is a learning method and software package developed by SuperMemo World and SuperMemo R&D with Piotr Woźniak. Based on self-experimentation, Woźniak wrote the first version of the algorithm in December 1987 and has suggested since then a sequence of algorithms for identifying both which items to review and when to review them: the current version of SuperMemo uses the 15th version of this algorithm, SM-15.
 
 One of the most widely implemented algorithms is [[http://www.supermemo.com/english/ol/sm2.htm][SuperMemo 2]], due to complications of the algorithms starting with the 3rd version, SM-3: dixit [[http://en.wikipedia.org/wiki/SuperMemo][Wikipedia]], "The SM-2 algorithm uses the performance on a card to schedule only that card, while SM-3 and newer algorithms use card performance to schedule that card and similar cards. The additional optimizations sometimes yield perverse results – answering "hard" on a card may yield an interval longer than answering "easy" on a card – and are criticized as reducing the robustness of the algorithm, making it more sensitive to variations – non-uniform difficulty of cards (a problem in versions 4 to 6, according to Wozniak), inconsistencies in studying, and so forth.[9] Wozniak disagreed with the criticism, but noted that in practice the other factors affecting study make it not very important."
-
 *** <<<Anki>>>
 
 [[http://en.wikipedia.org/wiki/Anki_%28software%29][Anki]] is a spaced retrieval flashcard program. Anki (暗記) is the Japanese word for memorization.  It can be considered as a free variant of SuperMemo, one of the main differences (aside from the price) being the availability of decks of flashcards, when SuperMemo rather recommends that each leaner constitute one's own deck of flashcards.  Dixit Wikipedia, "The cards are presented using HTML and may include text, images, sounds, videos, and LaTeX equations. The decks of cards, along with the user's statistics, are stored in the open SQLite format.". Dixit users, the flashcards of the decks on [[https://ankiweb.net/][AnkiWeb]] cannot be trusted too much as they often contains mistakes.
@@ -210,6 +218,9 @@ At the time of this writing [2015-02-26 Thu], the last update was on [2015-01-28
 It might be interesting to import the flashcard decks publically available for Anki into TapLearn, so that
 1. TapLearn presents a "gamified" version of Anki,
 2. the central server of TapLearn can suggest corrections on the decks from Anki based on the learner interactions with the cards.
+
+**** <<<AnkiDroid>>>
+    https://code.google.com/p/ankidroid/wiki/Contribution
 
 *** <<<DuoLingo>>> 
 
