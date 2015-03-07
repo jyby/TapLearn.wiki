@@ -16,7 +16,7 @@
 * Introduction 
 ** Motivations 
   
-   Video games can be "addictive", or at the very least they can motivate users to spend a large amount of time performing repetitive tasks in front of their device.  Some video games are pedagogical, but those are usually not considered as addictive. The gamification of learning addictivities has performed better in this direction, but never to the point where such a "game" has been called "addictive". Is there a trade-off between motivation and pedagogy in the design of video-games, or is it possible to design applications which are at once pedagogical and motivating? And in both cases, what are the mechanisms which maximizes learning and motivation?
+   Video games can be "addictive", or at the very least they can motivate users to spend a large amount of time performing repetitive tasks in front of their device.  Some video games are pedagogical, but those are usually not considered as addictive. The gamification of learning addictivities has performed better in this direction, but never to the point where such a "game" has been called "addictive". Is there a trade-off between motivation and pedagogy in the design of video-games, or is it possible to design applications which are at once pedagogical and motivating? And in both cases, what are the mechanisms which maximize learning and motivation?
 
    We propose a simple generic pedagogical game for memorization tasks, such that students in computer science can design their own variants and test the effect of their variants on the learning and motivation of users. This pedagogical game is developped in Python, a language taught in the first undergradute year, using the module Android of the open source library PyGame so that students can test their variants on Android device, and evaluate their effect by having their family and friends installing and playing it on their own phones.
 
@@ -32,52 +32,68 @@
 ** Milestones for the basic application [14%]
 
    1. [X] Prototype with game interface:
-      - [X] Randomly generate predicates on addition and/or multiplications,
-      - [X] presents predicates, scrolling from the top of the screen to the bottom, 
-      - [X] detects the answer from the learner,
-      - [X] gives feedback to the learner.
+      1) [X] Randomly generate predicates on addition and/or multiplications,
+      2) [X] presents predicates, scrolling from the top of the screen to the bottom, 
+      3) [X] detects the answer from the learner,
+      4) [X] gives feedback to the learner.
+      5) [X] REFACTORING
    2. [-] Prototype installed on an Android device
-      1. [X] INSTALL Python 2.7 (PGS4A is not compatible with Python 3 at this time.)
-      2. [X] INSTALL Java Development Kit. 
-      3. [X] INSTALL Android Device Drivers.
-      4. [ ] INSTALL PyGame for Android (PGS4A) from http://pygame.renpy.org/
+      1) [X] INSTALL Python 2.7 (PGS4A is not compatible with Python 3 at this time.)
+      2) [X] INSTALL Java Development Kit. 
+      3) [X] INSTALL Android Device Drivers.
+      4) [ ] INSTALL PyGame for Android (PGS4A) from http://pygame.renpy.org/
+      5) [ ] REFACTORING
    3. [-] Prototype with three pages:
-      - [X] page "Menu"
-      - [X] page "Game"
-      - [ ] page "Info"
-      - [ ] page "Stats"
+      1) [X] page "Menu"
+      2) [X] page "Game"
+      3) [ ] page "Info"
+      4) [ ] page "Stats"
+      5) [ ] REFACTORING
    4. [ ] Prototype with local database
-      - [ ] initially fill the local database with randomly generated predicates
-      - [ ] request predicates from the local databases
-      - [ ] update statistics of each predicates in the local database
+      1) [ ] initially fill the local database with randomly generated predicates
+      2) [ ] request predicates from the local databases
+      3) [ ] update statistics of each predicates in the local database
+      4) [ ] REFACTORING
    5. [ ] Prototype with Network connection
-      - [ ] add button "Synch"
-      - [ ] Query predicates from server
-      - [ ] Send statistics to server
+      1) [ ] add button "Synch"
+      2) [ ] Query predicates from server
+      3) [ ] Send statistics to server
+      4) [ ] REFACTORING
    6. [ ] Prototype with Flash Cards
-      - [ ] Show at first one face of the card, then
-      - [ ] the second face of the card when the learner press a key
-      - [ ] ?Load flash cards from an Anki Deck?
+      1) [ ] Show at first one face of the card, then
+      2) [ ] the second face of the card when the learner press a key
+      3) [ ] ?Load flash cards from an Anki Deck?
+      4) [ ] REFACTORING
    7. [ ] Release of Beta and Testing by first users
 
 ** Variables to measure and store in the databases
 
     1. Identification number of the version of the application
-    2. Predicate
-    3. Answer of the learner
-    4. Correct answer
-    5. Time delay between (full) question and answer
-    6. Time since begining of learning session
-    7. Exact time and date of question and answer
-    8. if applicable:
+    2. time and date of beginning of the learning session
+    3. Flash Cards 
+       - (A,A') and
+       - (B,B') and proposal
+       - (C,C')\in{(A,A'),(B,B'),(A,B'),(B,A')}
+    4. Answer of the learner:
+       - Accept
+       - Refuse
+       - Skip
+       - Flag
+    5. Correctness announced to the learner
+    6. Sequence of Times between
+       - presentation of C to learner
+       - presentation of C' to learner
+       - answer from learner
+    7. Time since begining of learning session
+    8. Number of questions answered since beginning of the learning session
+    9. Potential measures of stress caused by the application at time of question:
        - time left in round
-       - number of previous failed question in round
-       - Time delay between first and second part of question.
-    9. Information about learner at time of interaction:
-       - age
-       - gender
-       - native culture
-       - nationality
+       - number of previous failed questions in round
+    10. Information about learner at time of interaction:
+	- age
+	- gender
+	- native culture
+	- nationality
 
 * Applications
 ** Experimental protocol 
