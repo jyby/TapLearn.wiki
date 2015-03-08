@@ -41,13 +41,13 @@
       1) [X] INSTALL Python 2.7 (PGS4A is not compatible with Python 3 at this time.)
       2) [X] INSTALL Java Development Kit. 
       3) [X] INSTALL Android Device Drivers.
-      4) [ ] INSTALL PyGame for Android (PGS4A) from http://pygame.renpy.org/
-      5) [ ] REFACTORING
+      4) [ ] INSTALL PyGame for Android (PGS4A) following instructions from http://pygame.renpy.org/
+      5) [X] REFACTORING
    3. [-] Prototype with three pages:
       1) [X] page "Menu"
-      2) [X] page "Game"
-      3) [ ] page "Info"
-      4) [ ] page "Stats"
+      2) [X] page "Game" 
+      3) [X] page "Stats"
+      4) [ ] page "Info"
       5) [ ] REFACTORING
    4. [ ] Prototype with improved Game Play:
       1) [ ] Each challenges consists of a random mix of two pairs.
